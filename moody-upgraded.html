@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>aman. // DL91.FM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Reenie+Beanie&family=Special+Elite&family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:  #090909;
+      --black2: #111;
+      --black3: #1c1c1c;
+      --white:  #f0f0f0;
+      --red:    #e03030;
+      --red2:   #c00;
+      --muted:  #555;
+      --glass:  rgba(255,255,255,.04);
+      --gb:     rgba(255,255,255,.08);
+      --gline:  rgba(255,255,255,.09);
+      --hand:   'Caveat', cursive;
+      --diary:  'Reenie Beanie', cursive;
+      --type:   'Special Elite', cursive;
+      --block:  'Bebas Neue', sans-serif;
+      --serif:  'Crimson Pro', serif;
+      --accent: #e03030;
+      --accent2:#c00;
+      --aglow:  rgba(224,48,48,.2);
+    }
+    body.mood-grind      {--accent:#e03030;--accent2:#c00;--aglow:rgba(224,48,48,.2);}
+    body.mood-happy      {--accent:#f0c040;--accent2:#c89000;--aglow:rgba(240,192,64,.16);}
+    body.mood-melancholic{--accent:#4e8fd4;--accent2:#2c6aaa;--aglow:rgba(78,143,212,.16);}
+    body.mood-chill      {--accent:#3dbf80;--accent2:#1a9a60;--aglow:rgba(61,191,128,.16);}
+    body.mood-rage       {--accent:#ff1a1a;--accent2:#c00;--aglow:rgba(255,26,26,.28);}
+    body.mood-lost       {--accent:#8b5cf6;--accent2:#6d28d9;--aglow:rgba(139,92,246,.2);}
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{height:100%;scroll-behavior:smooth;}
+    body{min-height:100%;background:var(--black);color:var(--white);font-family:var(--hand);overflow-x:hidden;transition:color .4s;}
+
+    /* GRAIN */
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:180px;}
+
+    /* ACCENT GLOW TOP */
+    body::after{content:"";position:fixed;top:-220px;left:50%;transform:translateX(-50%);
+      width:800px;height:600px;border-radius:50%;
+      background:radial-gradient(ellipse,var(--aglow),transparent 65%);
+      pointer-events:none;z-index:0;transition:background .7s;animation:bgPulse 6s ease-in-out infinite alternate;}
+
+    @keyframes bgPulse{
+      from{transform:translateX(-50%) scale(1);opacity:.7;}
+      to{transform:translateX(-50%) scale(1.15);opacity:1;}
+    }
+
+    /* ── LOADER ── */
+    #loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;transition:opacity .5s;}
+    #loader.done{opacity:0;pointer-events:none;}
+    .ld-label{font-family:var(--type);font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+    .ld-word{font-family:var(--block);font-size:72px;letter-spacing:6px;line-height:1;color:var(--white);animation:ldPulse 1s ease-in-out infinite alternate;}
+    .ld-word span{color:var(--red);}
+    @keyframes ldPulse{from{opacity:.2;letter-spacing:2px}to{opacity:1;letter-spacing:6px}}
+    .ld-bar{width:160px;height:2px;background:var(--black3);border-radius:1px;overflow:hidden;margin-top:12px;}
+    .ld-fill{height:100%;width:0%;background:var(--red);border-radius:1px;}
+
+    /* ── LAYOUT ── */
+    #app{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 22px 80px;}
+
+    /* ── HEADER ── */
+    .site-header{padding:max(32px,env(safe-area-inset-top)) 0 20px;display:flex;align-items:flex-end;justify-content:space-between;}
+    .header-left{}
+    .dl-label{font-family:var(--type);font-size:10px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+    .site-title{font-family:var(--block);font-size:52px;letter-spacing:3px;line-height:1;color:var(--white);text-shadow:0 0 40px rgba(255,255,255,.08);}
+    .site-title span{color:var(--red);}
+    .header-right{text-align:right;}
+    .site-date-day{font-family:var(--block);font-size:28px;letter-spacing:2px;color:var(--white);opacity:.6;line-height:1;}
+    .site-date-full{font-family:var(--type);font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+
+    /* HEADER RULE */
+    .header-rule{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+    .rule-line{flex:1;height:1px;background:var(--gline);}
+    .rule-dot{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);}
+    .rule-text{font-family:var(--block);font-size:13px;letter-spacing:3px;color:var(--muted);}
+
+    /* ── MOOD BADGE ── */
+    .mood-row{margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+    .mood-badge{display:inline-flex;align-items:center;gap:8px;
+      padding:6px 16px 6px 10px;
+      background:var(--glass);
+      border:1px solid var(--accent);
+      border-radius:4px;
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      transition:all .5s;}
+    .mood-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:mdPulse 2s infinite;flex-shrink:0;}
+    @keyframes mdPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+    .mood-text{font-family:var(--block);font-size:15px;letter-spacing:2px;color:var(--accent);transition:color .4s;}
+
+    /* ── SONG PLAYER — GLASS CARD ── */
+    .song-card{
+      position:relative;
+      background:var(--glass);
+      border:1px solid var(--gline);
+      border-radius:12px;
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      overflow:hidden;
+      margin-bottom:24px;
+      transition:border-color .4s,box-shadow .4s;
+    }
+    .song-card{
+      animation:floatCard 5s ease-in-out infinite;
+    }
+
+    .song-card:hover{
+      border-color:rgba(255,255,255,.16);
+      box-shadow:0 12px 60px rgba(0,0,0,.75);
+      transform:translateY(-4px) scale(1.01);
+    }
+
+    @keyframes floatCard{
+      0%{transform:translateY(0px)}
+      50%{transform:translateY(-4px)}
+      100%{transform:translateY(0px)}
+    }
+    /* red left bar */
+    .song-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transition:background .4s;}
+    /* inner glow */
+    .song-card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 10% 50%,var(--aglow),transparent 60%);pointer-events:none;transition:background .6s;}
+
+    .song-top{padding:20px 22px;display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+    /* VINYL */
+    .vinyl{width:56px;height:56px;border-radius:50%;flex-shrink:0;position:relative;
+      background:conic-gradient(var(--black3) 0deg,var(--accent) 40deg,var(--black3) 80deg,var(--accent2) 160deg,var(--black3) 200deg,var(--accent) 280deg,var(--black3) 320deg,var(--accent2) 360deg);
+      box-shadow:0 0 24px var(--aglow),inset 0 0 10px rgba(0,0,0,.8);
+      display:flex;align-items:center;justify-content:center;transition:background .5s;}
+    .vinyl.playing{animation:vinylSpin 3s linear infinite;}
+    .vinyl-hole{width:14px;height:14px;border-radius:50%;background:var(--black);box-shadow:0 0 0 2px rgba(255,255,255,.1);}
+    @keyframes vinylSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+    .song-info{flex:1;min-width:0;}
+    .song-label{font-family:var(--type);font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+    .song-name{font-family:var(--block);font-size:22px;letter-spacing:1.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .song-artist{font-family:var(--hand);font-size:15px;color:var(--muted);margin-top:2px;}
+
+    .play-btn{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--accent);
+      background:var(--glass);backdrop-filter:blur(10px);
+      cursor:pointer;display:grid;place-items:center;font-size:18px;color:var(--white);
+      transition:all .2s;flex-shrink:0;box-shadow:0 0 16px var(--aglow);}
+    .play-btn:hover{background:var(--accent);border-color:var(--accent);box-shadow:0 0 28px var(--aglow);}
+
+    /* WAVEFORM */
+    .waveform{
+      padding:0 22px 22px;
+      display:flex;
+      align-items:flex-end;
+      gap:3px;
+      height:90px;
+      position:relative;
+      z-index:1;
+      overflow:hidden;
+    }
+
+    .waveform::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at center,var(--aglow),transparent 70%);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .wave-bar{
+      flex:1;
+      background:linear-gradient(to top,var(--accent2),var(--accent));
+      border-radius:999px;
+      opacity:.45;
+      transform-origin:bottom;
+      box-shadow:0 0 10px var(--aglow);
+      transition:all .3s;
+      min-height:6px;
+    }
+
+    .waveform.playing .wave-bar{
+      opacity:1;
+      animation:wv var(--d,.35s) ease-in-out infinite alternate;
+    }
+
+    @keyframes wv{
+      0%{
+        transform:scaleY(.15);
+        filter:brightness(.7);
+      }
+      50%{
+        transform:scaleY(1);
+        filter:brightness(1.2);
+      }
+      100%{
+        transform:scaleY(.35);
+        filter:brightness(.9);
+      }
+    }
+
+    #yt-frame{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+
+    /* ── DIARY ── */
+    .diary-section{position:relative;}
+    .diary-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    .diary-label{font-family:var(--block);font-size:14px;letter-spacing:3px;color:var(--muted);}
+    .entry-date-label{font-family:var(--diary);font-size:22px;color:var(--accent);}
+
+    /* GLASS PAPER */
+    .diary-page{
+      position:relative;
+      background:var(--glass);
+      border:1px solid var(--gline);
+      border-radius:10px;
+      padding:30px 34px;
+      min-height:280px;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      overflow:hidden;
+      transition:border-color .4s;
+    }
+    .diary-page:hover{border-color:rgba(255,255,255,.14);}
+    /* red margin line */
+    .diary-page::before{content:"";position:absolute;left:54px;top:0;bottom:0;width:1.5px;background:rgba(224,48,48,.15);}
+    /* ruled lines */
+    .diary-page::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;
+      background:repeating-linear-gradient(transparent,transparent 31px,rgba(255,255,255,.04) 31px,rgba(255,255,255,.04) 32px);}
+    /* inner top glow */
+    .diary-page .diary-inner-glow{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(ellipse,var(--aglow),transparent 70%);pointer-events:none;transition:background .6s;}
+
+    .diary-text{font-family:var(--diary);font-size:23px;line-height:32px;color:var(--white);position:relative;z-index:1;white-space:pre-wrap;word-break:break-word;padding-left:26px;min-height:220px;}
+    .diary-text:empty::before{content:attr(data-placeholder);color:var(--muted);opacity:.4;font-style:italic;}
+
+    .subpage-indicator{font-family:var(--type);font-size:10px;color:var(--muted);text-align:center;padding:8px 0;letter-spacing:.12em;text-transform:uppercase;}
+
+    /* ── PAGINATION ── */
+    .pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px;}
+    .page-arrow{
+      width:44px;height:44px;border-radius:6px;
+      background:var(--glass);border:1px solid var(--gline);
+      cursor:pointer;display:grid;place-items:center;font-size:20px;
+      color:var(--white);transition:all .2s;
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    }
+    .page-arrow:hover:not(:disabled){background:var(--red);border-color:var(--red);box-shadow:0 0 20px rgba(224,48,48,.4);}
+    .page-arrow:disabled{opacity:.2;cursor:not-allowed;}
+    .page-info{font-family:var(--type);font-size:10px;color:var(--muted);letter-spacing:.12em;text-align:center;text-transform:uppercase;}
+    .page-entry-date{font-family:var(--diary);font-size:20px;color:var(--accent);display:block;margin-top:3px;}
+
+    /* ── ADMIN OVERLAY ── */
+    #admin-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;}
+    #admin-overlay.open{display:flex;animation:overlayIn .25s ease;}
+    @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+
+    .admin-modal{
+      background:rgba(18,18,18,.95);
+      border:1px solid var(--gline);
+      border-radius:14px;
+      padding:28px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+      position:relative;
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      box-shadow:0 24px 80px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.05);
+    }
+    .admin-modal h2{font-family:var(--block);font-size:34px;letter-spacing:3px;color:var(--white);margin-bottom:6px;}
+    .admin-modal .admin-sub{font-family:var(--type);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:24px;}
+    .admin-section{margin-bottom:22px;}
+    .admin-label{font-family:var(--type);font-size:10px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;display:block;}
+    .admin-input{width:100%;padding:11px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:var(--hand);font-size:17px;border-radius:8px;outline:none;transition:border-color .2s,box-shadow .2s;}
+    .admin-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--aglow);}
+    .admin-row{display:flex;gap:10px;}
+    .admin-input.half{width:calc(50% - 5px);}
+    .admin-textarea{width:100%;min-height:170px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:var(--diary);font-size:21px;line-height:1.7;border-radius:8px;outline:none;resize:vertical;transition:border-color .2s;}
+    .admin-textarea:focus{border-color:var(--accent);}
+
+    /* MOOD GRID */
+    .mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+    .mood-option{padding:14px 8px;border-radius:8px;border:1.5px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);cursor:pointer;text-align:center;transition:all .2s;}
+    .mood-option:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05);}
+    .mood-option.selected{border-color:var(--accent);background:rgba(224,48,48,.1);box-shadow:0 0 16px var(--aglow);}
+    .mood-emoji{font-size:26px;display:block;margin-bottom:5px;}
+    .mood-name{font-family:var(--block);font-size:12px;letter-spacing:2px;color:var(--muted);}
+    .mood-option.selected .mood-name{color:var(--accent);}
+
+    .save-btn{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:8px;font-family:var(--block);font-size:22px;letter-spacing:3px;cursor:pointer;transition:all .2s;box-shadow:0 4px 24px rgba(224,48,48,.35);}
+    .save-btn:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(224,48,48,.5);}
+    .save-msg{font-family:var(--type);font-size:12px;color:#4ade80;text-align:center;margin-top:10px;min-height:20px;letter-spacing:.1em;}
+    .admin-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.05);border:1px solid var(--gline);border-radius:6px;color:var(--muted);font-size:20px;cursor:pointer;transition:all .2s;width:32px;height:32px;display:grid;place-items:center;line-height:1;}
+    .admin-close:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
+
+    /* ADMIN FAB */
+    #admin-fab{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:8px;
+      background:var(--red);border:none;cursor:pointer;display:none;place-items:center;font-size:22px;
+      box-shadow:0 4px 24px rgba(224,48,48,.5),0 0 0 1px rgba(255,255,255,.05);
+      transition:all .2s;z-index:100;}
+    #admin-fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(224,48,48,.7);}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+
+    @media(max-width:480px){
+      #app{padding:0 16px 60px;}
+      .site-title{font-size:38px;}
+      .diary-page{padding:22px 18px;}
+      .diary-page::before{left:38px;}
+      .diary-text{font-size:20px;padding-left:14px;}
+      .mood-grid{grid-template-columns:repeat(2,1fr);}
+      .song-name{font-size:18px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-label">DL91.FM</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:6px;animation:ldPulse 1s ease-in-out infinite alternate;">
+      AMAN<span style="color:#e03030;">.</span>
+    </div>
+    <div style="font-family:'Special Elite',cursive;font-size:10px;letter-spacing:.25em;color:#555;text-transform:uppercase;margin-top:4px;">opening the journal</div>
+    <div style="width:160px;height:2px;background:#1c1c1c;border-radius:1px;overflow:hidden;margin-top:14px;">
+      <div id="ld-fill" style="height:100%;width:0%;background:#e03030;border-radius:1px;transition:width .04s linear;"></div>
+    </div>
+  </div>
+  <style>@keyframes ldPulse{from{opacity:.2;letter-spacing:2px}to{opacity:1;letter-spacing:6px}}</style>
+
+  <!-- HIDDEN YT -->
+  <div id="yt-frame"></div>
+
+  <!-- ADMIN OVERLAY -->
+  <div id="admin-overlay">
+    <div class="admin-modal">
+      <button class="admin-close" id="admin-close">×</button>
+      <h2>TODAY'S ENTRY</h2>
+      <div class="admin-sub">DL91.FM // Admin</div>
+
+      <div class="admin-section">
+        <span class="admin-label">Mood</span>
+        <div class="mood-grid">
+          <div class="mood-option" data-mood="grind"><span class="mood-emoji">😤</span><span class="mood-name">GRIND</span></div>
+          <div class="mood-option" data-mood="happy"><span class="mood-emoji">😊</span><span class="mood-name">HAPPY</span></div>
+          <div class="mood-option" data-mood="melancholic"><span class="mood-emoji">🌧</span><span class="mood-name">MELLOW</span></div>
+          <div class="mood-option" data-mood="chill"><span class="mood-emoji">😌</span><span class="mood-name">CHILL</span></div>
+          <div class="mood-option" data-mood="rage"><span class="mood-emoji">🔥</span><span class="mood-name">RAGE</span></div>
+          <div class="mood-option" data-mood="lost"><span class="mood-emoji">🌀</span><span class="mood-name">LOST</span></div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <span class="admin-label">Song of the moment</span>
+        <input class="admin-input" id="inp-song-name" placeholder="Song name…" autocomplete="off"/>
+        <input class="admin-input" id="inp-artist" placeholder="Artist…" style="margin-top:8px;" autocomplete="off"/>
+        <input class="admin-input" id="inp-yt-url" placeholder="YouTube URL…" style="margin-top:8px;" autocomplete="off"/>
+        <div class="admin-row" style="margin-top:8px;">
+          <input class="admin-input half" id="inp-start" placeholder="Start (sec)" type="number" min="0"/>
+          <input class="admin-input half" id="inp-end" placeholder="End (sec)" type="number" min="0"/>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <span class="admin-label">Diary entry</span>
+        <textarea class="admin-textarea" id="inp-diary" placeholder="What's on your mind today…"></textarea>
+      </div>
+
+      <button class="save-btn" id="save-btn">SAVE ENTRY</button>
+      <div class="save-msg" id="save-msg"></div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+    <div class="site-header">
+      <div class="header-left">
+        <div class="dl-label" style="font-family:'Special Elite',cursive;font-size:10px;letter-spacing:.25em;color:#555;text-transform:uppercase;margin-bottom:4px;">DL91.FM // personal log</div>
+        <div class="site-title" style="font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:3px;line-height:1;">AMAN<span style="color:#e03030;">.</span></div>
+      </div>
+      <div class="header-right" style="text-align:right;">
+        <div id="site-date-day" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;color:#f0f0f0;opacity:.5;line-height:1;"></div>
+        <div id="site-date-full" style="font-family:'Special Elite',cursive;font-size:9px;letter-spacing:.15em;color:#555;text-transform:uppercase;margin-top:3px;"></div>
+      </div>
+    </div>
+
+    <div class="header-rule">
+      <div class="rule-line"></div>
+      <div class="rule-dot"></div>
+      <div class="rule-text" style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:#444;">SEEDHE MAUT</div>
+      <div class="rule-dot"></div>
+      <div class="rule-line"></div>
+    </div>
+
+    <!-- MOOD -->
+    <div class="mood-row">
+      <div class="mood-badge">
+        <div class="mood-dot"></div>
+        <span class="mood-text" id="mood-text">LOADING</span>
+      </div>
+    </div>
+
+    <!-- SONG CARD -->
+    <div class="song-card" id="song-card">
+      <div class="song-top">
+        <div class="vinyl" id="vinyl"><div class="vinyl-hole"></div></div>
+        <div class="song-info">
+          <div class="song-label">now playing // DL91.FM</div>
+          <div class="song-name" id="song-name">—</div>
+          <div class="song-artist" id="song-artist">—</div>
+        </div>
+        <button class="play-btn" id="play-btn">▶</button>
+      </div>
+      <div class="waveform" id="waveform"></div>
+    </div>
+
+    <!-- DIARY -->
+    <div class="diary-section">
+      <div class="diary-header">
+        <span class="diary-label" style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:#444;">DIARY</span>
+        <span class="entry-date-label" id="entry-date-label"></span>
+      </div>
+      <div class="diary-page">
+        <div class="diary-inner-glow"></div>
+        <div class="diary-text" id="diary-text" data-placeholder="No entry for this day yet…"></div>
+      </div>
+      <div class="subpage-indicator" id="subpage-indicator"></div>
+      <div class="pagination">
+        <button class="page-arrow" id="prev-btn" disabled>←</button>
+        <div class="page-info">
+          <span id="page-num">—</span>
+          <span class="page-entry-date" id="page-entry-date"></span>
+        </div>
+        <button class="page-arrow" id="next-btn" disabled>→</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="admin-fab">✍️</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const db = getDatabase(initializeApp({
+      apiKey:"AIzaSyBO4kTvHB43eVcoN9IsC5eYoYYxgdBXxuY",
+      authDomain:"aman-portfolio-3f03e.firebaseapp.com",
+      databaseURL:"https://aman-portfolio-3f03e-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId:"aman-portfolio-3f03e",
+      storageBucket:"aman-portfolio-3f03e.firebasestorage.app",
+      messagingSenderId:"223496689618",
+      appId:"1:223496689618:web:71f079b32da7c84ccc1a0b"
+    }));
+
+    const ADMIN_TOKEN = "fakemiles28-mood-2025";
+    const CHARS_PER_PAGE = 620;
+
+    function isAdmin(){ return new URLSearchParams(location.search).get("admin")===ADMIN_TOKEN; }
+    function todayKey(){ return new Date().toISOString().slice(0,10); }
+    function fmtDate(key){
+      return new Date(key+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    }
+
+    const MOODS = {
+      grind:       {emoji:"😤",label:"GRIND MODE",   cls:"mood-grind"},
+      happy:       {emoji:"😊",label:"FEELING GOOD", cls:"mood-happy"},
+      melancholic: {emoji:"🌧",label:"MELLOW",       cls:"mood-melancholic"},
+      chill:       {emoji:"😌",label:"SUPER CHILL",  cls:"mood-chill"},
+      rage:        {emoji:"🔥",label:"FULL RAGE",    cls:"mood-rage"},
+      lost:        {emoji:"🌀",label:"FEELING LOST", cls:"mood-lost"},
+    };
+
+    // DOM
+    const loader        = document.getElementById("loader");
+    const moodTextEl    = document.getElementById("mood-text");
+    const songNameEl    = document.getElementById("song-name");
+    const songArtistEl  = document.getElementById("song-artist");
+    const diaryTextEl   = document.getElementById("diary-text");
+    const entryDateLbl  = document.getElementById("entry-date-label");
+    const pageNumEl     = document.getElementById("page-num");
+    const pageEntryDate = document.getElementById("page-entry-date");
+    const subpageInd    = document.getElementById("subpage-indicator");
+    const prevBtn       = document.getElementById("prev-btn");
+    const nextBtn       = document.getElementById("next-btn");
+    const vinyl         = document.getElementById("vinyl");
+    const waveform      = document.getElementById("waveform");
+    const playBtn       = document.getElementById("play-btn");
+
+    // ADVANCED VISUALIZER
+    for(let i=0;i<64;i++){
+      const b=document.createElement("div");
+      b.className="wave-bar";
+
+      const h = 8 + Math.random()*92;
+      const delay = Math.random()*0.6;
+      const dur = .18 + Math.random()*0.4;
+
+      b.style.cssText=`
+        height:${h}%;
+        --d:${dur}s;
+        animation-delay:${delay}s;
+      `;
+
+      waveform.appendChild(b);
+    }
+
+    // date header
+    const now = new Date();
+    document.getElementById("site-date-day").textContent = now.toLocaleDateString("en-IN",{weekday:"short",day:"numeric"}).toUpperCase();
+    document.getElementById("site-date-full").textContent = now.toLocaleDateString("en-IN",{month:"long",year:"numeric"}).toUpperCase();
+
+    let allEntries=[], currentIdx=0, currentSub=0, isPlaying=false;
+
+    onValue(ref(db,"mood_entries"), snap => {
+      allEntries=[];
+      if(snap.exists()) snap.forEach(c=>allEntries.push({key:c.key,...c.val()}));
+      allEntries.sort((a,b)=>a.key.localeCompare(b.key));
+      currentIdx=allEntries.length-1; currentSub=0;
+      renderEntry();
+      loader.classList.add("done");
+      setTimeout(()=>loader.remove(),600);
+    });
+
+    function splitPages(text){
+      if(!text||text.length<=CHARS_PER_PAGE) return [text||""];
+      const pages=[]; let rem=text;
+      while(rem.length>CHARS_PER_PAGE){
+        let cut=rem.lastIndexOf("\n",CHARS_PER_PAGE);
+        if(cut<CHARS_PER_PAGE*.4) cut=rem.lastIndexOf(" ",CHARS_PER_PAGE);
+        if(cut<0) cut=CHARS_PER_PAGE;
+        pages.push(rem.slice(0,cut).trim()); rem=rem.slice(cut).trim();
+      }
+      if(rem) pages.push(rem); return pages;
+    }
+
+    function renderEntry(){
+      if(!allEntries.length){
+        moodTextEl.textContent="NO ENTRIES YET";
+        songNameEl.textContent="—"; songArtistEl.textContent="—";
+        diaryTextEl.textContent=""; pageNumEl.textContent="—";
+        prevBtn.disabled=true; nextBtn.disabled=true; return;
+      }
+      const e=allEntries[currentIdx];
+      const mood=MOODS[e.mood]||MOODS.grind;
+      document.body.className=mood.cls;
+      moodTextEl.textContent=`${mood.emoji}  ${mood.label}`;
+      songNameEl.textContent=e.songName||"—";
+      songArtistEl.textContent=e.artist||"—";
+      const pages=splitPages(e.diary||"");
+      if(currentSub>=pages.length) currentSub=pages.length-1;
+      diaryTextEl.textContent=pages[currentSub]||"";
+      subpageInd.textContent=pages.length>1?`— ${currentSub+1} / ${pages.length} —`:"";
+      const dateStr=fmtDate(e.key);
+      entryDateLbl.textContent=dateStr;
+      pageEntryDate.textContent=dateStr;
+      pageNumEl.textContent=`${currentIdx+1} OF ${allEntries.length}`;
+      prevBtn.disabled=currentIdx<=0&&currentSub<=0;
+      nextBtn.disabled=currentIdx>=allEntries.length-1&&currentSub>=pages.length-1;
+      loadYT(e);
+
+      setTimeout(()=>{
+        autoPlaySong();
+      },800);
+    }
+
+    prevBtn.addEventListener("click",()=>{
+      const pages=splitPages(allEntries[currentIdx]?.diary||"");
+      if(currentSub>0) currentSub--;
+      else if(currentIdx>0){ currentIdx--; currentSub=splitPages(allEntries[currentIdx]?.diary||"").length-1; }
+      renderEntry();
+      document.querySelector(".diary-section").scrollIntoView({behavior:"smooth"});
+    });
+    nextBtn.addEventListener("click",()=>{
+      const pages=splitPages(allEntries[currentIdx]?.diary||"");
+      if(currentSub<pages.length-1) currentSub++;
+      else if(currentIdx<allEntries.length-1){ currentIdx++; currentSub=0; }
+      renderEntry();
+      document.querySelector(".diary-section").scrollIntoView({behavior:"smooth"});
+    });
+
+    function getYTId(url){ if(!url)return null; const m=url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/); return m?m[1]:null; }
+
+    function loadYT(e){
+      stopYT();
+
+      const id=getYTId(e?.ytUrl);
+      if(!id)return;
+
+      const fr=document.getElementById("yt-frame");
+
+      const s=parseInt(e.startSec)||0;
+      const en=parseInt(e.endSec)||0;
+
+      fr.innerHTML=`
+      <iframe
+        id="yt-iframe"
+        src="https://www.youtube.com/embed/${id}?enablejsapi=1&autoplay=1&controls=0&loop=1&playlist=${id}&start=${s}${en>s?`&end=${en}`:''}&mute=0"
+        allow="autoplay"
+        frameborder="0"
+        style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+      </iframe>`;
+
+      if(en > s){
+        clearInterval(window.__loopInt);
+
+        window.__loopInt = setInterval(()=>{
+          const iframe=document.getElementById("yt-iframe");
+          if(!iframe)return;
+
+          iframe.contentWindow.postMessage(
+            '{"event":"command","func":"seekTo","args":['+s+',true]}',
+            '*'
+          );
+        },(en-s)*1000);
+      }
+    }
+    function stopYT(){
+      isPlaying=false; vinyl.classList.remove("playing"); waveform.classList.remove("playing"); playBtn.textContent="▶";
+      const fr=document.getElementById("yt-frame"); if(fr)fr.innerHTML="";
+    }
+
+    function autoPlaySong(){
+      const iframe=document.getElementById("yt-iframe");
+      if(!iframe)return;
+
+      isPlaying=true;
+
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+
+      vinyl.classList.add("playing");
+      waveform.classList.add("playing");
+      playBtn.textContent="⏸";
+    }
+    playBtn.addEventListener("click",()=>{
+      const iframe=document.getElementById("yt-iframe"); if(!iframe)return;
+      isPlaying=!isPlaying;
+      if(isPlaying){ iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*'); vinyl.classList.add("playing"); waveform.classList.add("playing"); playBtn.textContent="⏸"; }
+      else{ iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*'); vinyl.classList.remove("playing"); waveform.classList.remove("playing"); playBtn.textContent="▶"; }
+    });
+
+    // ADMIN
+    if(isAdmin()){
+      document.getElementById("admin-fab").style.display="grid";
+      document.getElementById("admin-fab").addEventListener("click",openAdmin);
+      document.getElementById("admin-close").addEventListener("click",()=>document.getElementById("admin-overlay").classList.remove("open"));
+
+      let selMood="grind";
+      document.querySelectorAll(".mood-option").forEach(o=>{
+        o.addEventListener("click",()=>{
+          document.querySelectorAll(".mood-option").forEach(x=>x.classList.remove("selected"));
+          o.classList.add("selected"); selMood=o.dataset.mood;
+          document.body.className=MOODS[selMood].cls;
+        });
+      });
+
+      function openAdmin(){
+        document.getElementById("admin-overlay").classList.add("open");
+        const today=todayKey();
+        const ex=allEntries.find(e=>e.key===today);
+        if(ex){
+          document.getElementById("inp-song-name").value=ex.songName||"";
+          document.getElementById("inp-artist").value=ex.artist||"";
+          document.getElementById("inp-yt-url").value=ex.ytUrl||"";
+          document.getElementById("inp-start").value=ex.startSec||"";
+          document.getElementById("inp-end").value=ex.endSec||"";
+          document.getElementById("inp-diary").value=ex.diary||"";
+          selMood=ex.mood||"grind";
+          document.querySelectorAll(".mood-option").forEach(o=>o.classList.toggle("selected",o.dataset.mood===selMood));
+          document.body.className=MOODS[selMood].cls;
+        }
+      }
+
+      document.getElementById("save-btn").addEventListener("click",async()=>{
+        await set(ref(db,`mood_entries/${todayKey()}`),{
+          mood:selMood,
+          songName:document.getElementById("inp-song-name").value.trim(),
+          artist:document.getElementById("inp-artist").value.trim(),
+          ytUrl:document.getElementById("inp-yt-url").value.trim(),
+          startSec:document.getElementById("inp-start").value.trim(),
+          endSec:document.getElementById("inp-end").value.trim(),
+          diary:document.getElementById("inp-diary").value,
+          ts:Date.now()
+        });
+        const msg=document.getElementById("save-msg");
+        msg.textContent="✓ SAVED"; setTimeout(()=>msg.textContent="",2000);
+      });
+    }
+  </script>
+
+  <script>
+    // LOADER progress
+    const fill=document.getElementById("ld-fill");
+    let p=0;
+    const iv=setInterval(()=>{p+=Math.random()*16;if(p>100)p=100;fill.style.width=p+"%";if(p>=100)clearInterval(iv);},70);
+    // fallback dismiss
+    setTimeout(()=>{const l=document.getElementById("loader");if(l&&!l.classList.contains("done")){l.classList.add("done");setTimeout(()=>l.remove(),500);}},4000);
+  </script>
+</body>
+</html>
